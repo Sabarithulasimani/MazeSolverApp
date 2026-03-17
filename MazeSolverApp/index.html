@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maze Algorithm Visualizer — DAA Mini Project</title>
+  <meta name="description" content="Interactive educational tool to visualize BFS, DFS, Bellman-Ford, Floyd-Warshall, Backtracking, Blind Search, and Heuristic maze-solving algorithms." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ═══════════════════════════════ SIDEBAR ═══════════════════════════════ -->
+  <aside id="sidebar">
+
+    <div class="sidebar-header">
+      <h1>🧩 Maze Algorithm Visualizer</h1>
+      <p>DAA Mini Project — Interactive Learning Tool</p>
+    </div>
+
+    <!-- Algorithm -->
+    <div class="section">
+      <div class="section-label">Algorithm</div>
+      <select id="algoSelect"></select>
+    </div>
+
+    <!-- Level -->
+    <div class="section">
+      <div class="section-label">Level (1 – 40)</div>
+      <select id="levelSelect"></select>
+    </div>
+
+    <!-- Controls -->
+    <div class="section">
+      <div class="section-label">Controls</div>
+      <div class="btn-row" style="margin-bottom:8px">
+        <button class="btn-primary" id="solveBtn">▶ Solve</button>
+        <button class="btn-secondary" id="resetBtn">↺ Reset</button>
+      </div>
+      <div class="step-row">
+        <button class="btn-icon" id="stepBwdBtn" title="Step Backward">◀◀</button>
+        <button class="btn-icon" id="stepFwdBtn" title="Step Forward">▶▶</button>
+        <span style="font-size:11px;color:var(--text-muted);margin-left:4px">Step-by-step</span>
+      </div>
+    </div>
+
+    <!-- Speed -->
+    <div class="section">
+      <div class="section-label">Animation Speed</div>
+      <div class="slider-row">
+        <span class="slider-label">Slow</span>
+        <input type="range" id="speedSlider" min="1" max="10" value="5" step="1" />
+        <span class="slider-label">Fast</span>
+        <span class="speed-val" id="speedVal">5</span>
+      </div>
+    </div>
+
+    <!-- Draw Mode -->
+    <div class="section">
+      <div class="section-label">Custom Maze</div>
+      <button class="btn-draw" id="drawBtn">✏️ Draw Mode (Click to toggle)</button>
+      <div id="drawControls">
+        <button id="setStartBtn">🟠 Set Start</button>
+        <button id="setGoalBtn">🟣 Set Goal</button>
+        <button id="clearDrawBtn">🗑 Clear All</button>
+      </div>
+    </div>
+
+    <!-- Algorithm Info -->
+    <div id="algoInfoPanel">
+      <div class="section-label" style="margin-bottom:8px">Algorithm Info</div>
+      <div>
+        <span id="algoBadge"></span>
+        <span id="algoName" style="font-size:12px;font-weight:700"></span>
+      </div>
+      <p id="algoDesc"></p>
+      <span id="algoComplexity"></span>
+    </div>
+
+    <!-- Step Log -->
+    <div id="stepLogPanel">
+      <div class="section-label" style="margin-bottom:6px">Step Log</div>
+      <p id="stepLog">Select an algorithm and press Solve!</p>
+      <div class="progress-wrap">
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div id="progressLabel"></div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+      <div class="section-label" style="margin-bottom:8px">Color Legend</div>
+      <div class="legend-grid">
+        <div class="legend-item"><div class="legend-dot" style="background:#111827"></div>Wall</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#1f2937"></div>Path</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div>Visited</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#facc15"></div>Frontier</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div>Final Path</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#f97316"></div>Start (S)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#a855f7"></div>Goal (G)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div>Backtrack</div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ═══════════════════════════════ MAIN ═══════════════════════════════ -->
+  <main id="main">
+
+    <!-- Top bar -->
+    <div id="topBar">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div id="statusDot"></div>
+        <span id="levelTitle">Level 1 — First Steps</span>
+        <span style="color:var(--border)">|</span>
+        <span id="algoTitle">BFS</span>
+      </div>
+
+      <!-- Color chips -->
+      <div class="chips">
+        <div class="chip"><div class="chip-dot" style="background:#3b82f6"></div>Visited</div>
+        <div class="chip"><div class="chip-dot" style="background:#facc15"></div>Frontier</div>
+        <div class="chip"><div class="chip-dot" style="background:#22c55e"></div>Path</div>
+        <div class="chip"><div class="chip-dot" style="background:#111827;border:1px solid #374151"></div>Wall</div>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div id="canvasWrap">
+      <canvas id="mazeCanvas"></canvas>
+    </div>
+
+  </main>
+</div>
+
+<!-- ═══ Scripts (order matters) ═══ -->
+<!-- Colors -->
+<script src="js/visualization/colors.js"></script>
+<!-- Levels -->
+<script src="js/levels/levels.js"></script>
+<!-- Algorithms -->
+<script src="js/algorithms/bfs.js"></script>
+<script src="js/algorithms/dfs.js"></script>
+<script src="js/algorithms/bellman_ford.js"></script>
+<script src="js/algorithms/floyd_warshall.js"></script>
+<script src="js/algorithms/backtracking.js"></script>
+<script src="js/algorithms/blind_search.js"></script>
+<script src="js/algorithms/heuristic.js"></script>
+<!-- Visualization -->
+<script src="js/visualization/grid.js"></script>
+<script src="js/visualization/animator.js"></script>
+<!-- UI -->
+<script src="js/ui/draw_mode.js"></script>
+<script src="js/ui/controls.js"></script>
+<!-- App -->
+<script src="js/app.js"></script>
+</body>
+</html>
